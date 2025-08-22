@@ -1,0 +1,60 @@
+-- Crear la base de datos primero
+CREATE DATABASE ElectrodomesticosDB;
+GO
+
+-- Usar la base de datos creada
+USE ElectrodomesticosDB;
+GO
+
+-- Crear tabla ElectrodomesticoABC
+CREATE TABLE ElectrodomesticoABC (
+    idE INT PRIMARY KEY IDENTITY(1,1),
+    nombreE NVARCHAR(100),
+    descripcionE NVARCHAR(500),
+    marcaE NVARCHAR(50),
+    precioCompraE DECIMAL(10,2),
+    precioVentaE DECIMAL(10,2)
+);
+GO
+
+-- Crear tabla ClienteABC
+CREATE TABLE ClienteABC (
+    idC INT PRIMARY KEY IDENTITY(1,1),
+    nombreC NVARCHAR(100)
+);
+GO
+
+-- Crear tabla ProveedorABC
+CREATE TABLE ProveedorABC (
+    idP INT PRIMARY KEY IDENTITY(1,1),
+    nombreP NVARCHAR(100),
+    informacionRelevanteP NVARCHAR(500)
+);
+GO
+
+-- Crear tabla OrdenCompraABC
+CREATE TABLE OrdenCompraABC (
+    idOC INT PRIMARY KEY IDENTITY(1,1),
+    fechaOC DATE,
+    horaOC TIME,
+    montoTotalOC DECIMAL(10,2)
+);
+GO
+
+-- Crear tabla ComprobanteABC
+CREATE TABLE ComprobanteABC (
+    idCom INT PRIMARY KEY IDENTITY(1,1),
+    fechaEmisionCom DATE
+);
+GO
+
+-- Crear tabla DetalleMovimientoABC
+CREATE TABLE DetalleMovimientoABC (
+    idD INT PRIMARY KEY,
+    cantidadD INT,
+    subtotalD DECIMAL(10,2),
+    CONSTRAINT FK_DetalleMovimiento_Comprobante 
+        FOREIGN KEY (idD) 
+        REFERENCES ComprobanteABC(idCom)
+);
+GO

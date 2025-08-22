@@ -1,0 +1,99 @@
+CREATE DATABASE EcommerceDB;
+GO
+
+USE EcommerceDB;
+GO
+
+-- Crear tabla MarcaEcom primero (no tiene dependencias)
+CREATE TABLE MarcaEcom (
+    idME INT PRIMARY KEY IDENTITY(1,1),
+    nombreME NVARCHAR(100),
+    paisOrigenME NVARCHAR(100)
+);
+GO
+
+-- Crear tabla CategoriaEcom
+CREATE TABLE CategoriaEcom (
+    idCat INT PRIMARY KEY IDENTITY(1,1),
+    nombreCat NVARCHAR(100),
+    descripcionCat NVARCHAR(500)
+);
+GO
+
+-- Crear tabla ClienteEcom
+CREATE TABLE ClienteEcom (
+    idCliE INT PRIMARY KEY IDENTITY(1,1),
+    nombreCompletoCliE NVARCHAR(200),
+    emailCliE NVARCHAR(150),
+    contraseñaCliE NVARCHAR(255) -- Cambiado a NVARCHAR para contraseñas
+);
+GO
+
+-- Crear tabla ProductoEcom (corregida la foreign key)
+CREATE TABLE ProductoEcom (
+    idP INT PRIMARY KEY IDENTITY(1,1),
+    nombreP NVARCHAR(100),
+    descripcionP NVARCHAR(500),
+    precioP DECIMAL(10,2),
+    stockP INT,
+    idCat INT, -- Columna para la foreign key
+    CONSTRAINT FK_Producto_Categoria 
+        FOREIGN KEY (idCat) 
+        REFERENCES CategoriaEcom(idCat)
+);
+GO
+
+-- Crear tabla PedidoEcom
+CREATE TABLE PedidoEcom (
+    idPedE INT PRIMARY KEY IDENTITY(1,1),
+    fechaPedE DATE,
+    estadoPedE NVARCHAR(50),
+    idCliE INT, -- Columna para relacionar con cliente
+    CONSTRAINT FK_Pedido_Cliente 
+        FOREIGN KEY (idCliE) 
+        REFERENCES ClienteEcom(idCliE)
+);
+GO
+
+-- Crear tabla ItemPedidoEcom (corregida la foreign key)
+CREATE TABLE ItemPedidoEcom (
+    idIE INT PRIMARY KEY IDENTITY(1,1),
+    cantidadIE INT,
+    idPedE INT, -- Relación con pedido
+    idP INT,    -- Relación con producto
+    CONSTRAINT FK_ItemPedido_Pedido 
+        FOREIGN KEY (idPedE) 
+        REFERENCES PedidoEcom(idPedE),
+    CONSTRAINT FK_ItemPedido_Producto 
+        FOREIGN KEY (idP) 
+        REFERENCES ProductoEcom(idP)
+);
+GO
+
+-- Crear tabla OpinionEcom (corregida la foreign key)
+CREATE TABLE OpinionEcom (
+    idO INT PRIMARY KEY IDENTITY(1,1),
+    calificacionO INT CHECK (calificacionO BETWEEN 1 AND 5), -- Validación de rango
+    comentarioO NVARCHAR(1000),
+    fechaO DATE,
+    idP INT, -- Relación con producto
+    idCliE INT, -- Relación con cliente
+    CONSTRAINT FK_Opinion_Producto 
+        FOREIGN KEY (idP) 
+        REFERENCES ProductoEcom(idP),
+    CONSTRAINT FK_Opinion_Cliente 
+        FOREIGN KEY (idCliE) 
+        REFERENCES ClienteEcom(idCliE)
+);
+GO
+
+-- Crear tabla DireccionEnvioEcom (corregida la foreign key)
+CREATE TABLE DireccionEnvioEcom (
+    idD INT PRIMARY KEY IDENTITY(1,1),
+    direccionD NVARCHAR(500),
+    idCliE INT, -- Relación con cliente
+    CONSTRAINT FK_Direccion_Cliente 
+        FOREIGN KEY (idCliE) 
+        REFERENCES ClienteEcom(idCliE)
+);
+GO
